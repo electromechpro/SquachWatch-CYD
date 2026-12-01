@@ -350,36 +350,34 @@ static void drawHeader(TFT_eSPI& t, const Lay& L, Verdict v, uint16_t typeCol) {
     const char* tl = targetLabel(s_last.type);
     int vwid, twid;
     if (bang) {
+        twid = Theme::bangersTextWidth(tl, Theme::BangersSize::MD) + 14 + 26;   // type + icon first
         vwid = Theme::bangersTextWidth(vw, Theme::BangersSize::MD) + 14;
-        twid = Theme::bangersTextWidth(tl, Theme::BangersSize::MD) + 14 + 26;   // and the icon after the name
-        // Chips need about 110 px beside the tabs on a 320 panel; a long type
-        // name takes its short form, then the verdict loses its tab to a word.
         const int room = L.narrow ? w : w - X(L, 112);
-        if (vwid + twid > room) { tl = shortLabel(s_last.type); twid = Theme::bangersTextWidth(tl, Theme::BangersSize::MD) + 14 + 26; }
+        if (twid + vwid > room) { tl = shortLabel(s_last.type); twid = Theme::bangersTextWidth(tl, Theme::BangersSize::MD) + 14 + 26; }
     } else {
-        vwid = sysW(t, vw, 2) + 8;
-        tl = shortLabel(s_last.type);
+        tl = targetLabel(s_last.type);
         twid = sysW(t, tl, 2) + 8;
-        if (vwid + twid > w) { vwid = sysW(t, vw, 1) + 8; twid = sysW(t, tl, 1) + 8; }
+        vwid = sysW(t, vw, 2) + 8;
+        if (twid + vwid > w) { twid = sysW(t, tl, 1) + 8; vwid = sysW(t, vw, 1) + 8; }
     }
-    // The verdict tab, then the type tab.
-    t.fillRect(0, 0, vwid, H, vcol);
-    t.fillRect(vwid, 0, twid, H, typeCol);
+    // The type tab first (left), then the verdict tab.
+    t.fillRect(0, 0, twid, H, typeCol);
+    t.fillRect(twid, 0, vwid, H, vcol);
     if (bang) {
-        Theme::drawBangersText(t, 7, (H - 27) / 2, vw, Theme::labelOn(vcol), Theme::BangersSize::MD);
-        Theme::drawBangersText(t, vwid + 7, (H - 27) / 2, tl, Theme::labelOn(typeCol), Theme::BangersSize::MD);
-        // The type's icon after its name, as tall as the name. Its bite is cut
-        // in Theme::BG, lent the tab's colour for the one call.
-        const int sz = 9, ix = vwid + 7 + Theme::bangersTextWidth(tl, Theme::BangersSize::MD) + 4 + sz * 135 / 100;
+        Theme::drawBangersText(t, 7, (H - 27) / 2, tl, Theme::labelOn(typeCol), Theme::BangersSize::MD);
+        // The type's icon after its name, as tall as the name.
+        const int sz = 9, ix = 7 + Theme::bangersTextWidth(tl, Theme::BangersSize::MD) + 4 + sz * 135 / 100;
         const uint16_t keep = Theme::BG; Theme::BG = typeCol;
         Theme::drawTypeIcon(t, s_last.type, ix, (H - 27) / 2 + 24 - sz * 117 / 100, sz);
         Theme::BG = keep;
+        Theme::drawBangersText(t, twid + 7, (H - 27) / 2, vw, Theme::labelOn(vcol), Theme::BangersSize::MD);
     } else {
-        const int sz = (vwid + twid > w) ? 1 : (sysW(t, vw, 2) + 8 == vwid ? 2 : 1);
-        sysText(t, 4, (H - 8 * sz) / 2, vw, Theme::labelOn(vcol), vcol, sz);
-        sysText(t, vwid + 4, (H - 8 * sz) / 2, tl, Theme::labelOn(typeCol), typeCol, sz);
+        const int sz = (twid + vwid > w) ? 1 : (sysW(t, tl, 2) + 8 == twid ? 2 : 1);
+        sysText(t, 4, (H - 8 * sz) / 2, tl, Theme::labelOn(typeCol), typeCol, sz);
+        sysText(t, twid + 4, (H - 8 * sz) / 2, vw, Theme::labelOn(vcol), vcol, sz);
     }
     t.drawFastHLine(0, H, w, typeCol);
+
 
     // The chips: owner state, met before, how many wait. Beside the tabs on a
     // wide panel, on their own row under them when narrow.
@@ -647,9 +645,9 @@ static void ownerAndMet(Verdict v, char* own, size_t on, bool& away, char* met, 
 static void buildCard(AlertSkin::Card& c, Verdict v) {
     memset(&c, 0, sizeof c);
     c.verdict = (AlertSkin::Verdict)v;
-    c.verdictWord = verdictWord(v);
-    c.typeLabel = targetLabel(s_last.type);
-    c.typeShort = shortLabel(s_last.type);
+    c.verdictWord = targetLabel(s_last.type);
+    c.typeLabel = verdictWord(v);
+    c.typeShort = verdictWord(v);
     c.type = s_last.type;
     ownerAndMet(v, c.owner, sizeof c.owner, c.ownerAway, c.met, sizeof c.met);
     ownerRowText(c.ownerRow, sizeof c.ownerRow);
