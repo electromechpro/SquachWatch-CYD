@@ -139,7 +139,7 @@ static uint8_t     s_sqSizeIx = 1;
 static uint8_t     s_brightness = 255;
 static Confidence  s_minConf    = Confidence::LOW_CONF;
 static bool        s_boringMode = false;
-static bool        s_alleyUnlocked = false;   // ALLEY CAT earned (the deja vu cat)
+static bool        s_alleyUnlocked = true;   // ALLEY CAT earned (the deja vu cat)
 
 // ---- power saver ---------------------------------------------------------
 // Indices into the tables below rather than raw values, so the menu can
@@ -672,7 +672,7 @@ void load() {
     s_minConf    = (Confidence)s_prefs.getUChar("conf", (uint8_t)Confidence::LOW_CONF);
     if ((uint8_t)s_minConf > (uint8_t)Confidence::HIGH_CONF) s_minConf = Confidence::LOW_CONF;
     s_boringMode = s_prefs.getBool("boring", false);
-    s_alleyUnlocked = s_prefs.getBool("alleyCat", false);
+    s_alleyUnlocked = s_prefs.getBool("alleyCat", true);
     // BLACK only exists while boring mode does. A board that saved it and
     // then had boring mode turned off -- or one restored from someone
     // else's settings -- would otherwise boot to a flat screen with the

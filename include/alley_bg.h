@@ -26,8 +26,8 @@ class TFT_eSPI;
   #if !defined(TDECK_PLUS) && !defined(TWATCH_S3) && !defined(CARDPUTER_ADV) && !defined(SQW_S3) && !defined(TAB5)
     #define SQW_ART_PACK 1
   #endif
-#elif defined(CYD) && !defined(CYD35) && !defined(NM_CYD_C5) && !defined(WS_C5_35) && \
-      !defined(WAVESHARE_C5) && !defined(CROWPANEL7) && !defined(AWOK)
+#elif defined(M5TOUGH) || (defined(CYD) && !defined(CYD35) && !defined(NM_CYD_C5) && !defined(WS_C5_35) && \
+      !defined(WAVESHARE_C5) && !defined(CROWPANEL7) && !defined(AWOK))
   #define SQW_ART_PACK 1
 #endif
 #ifndef SQW_ART_PACK
