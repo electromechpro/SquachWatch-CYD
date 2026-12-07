@@ -100,7 +100,6 @@ const Device kDevices[] = {
       "A radio on an Amazon block. Could be a Blink camera or a Ring device -- or an Echo, Fire TV or Kindle. Amazon's range is wide, so this is a medium guess." },
     { DetectionType::CAMERA, "HIKVISION", "Hikvision", nullptr,
       "A Hikvision camera: the world's biggest CCTV maker, barred from US government use over security and human-rights concerns, and common in shops and flats." },
-      "A Hikvision camera: the world's biggest CCTV maker, barred from US government use over security and human-rights concerns, and common in shops and apartments." },
     // MaxIntel Scout's camera makers (2026-11-29); see signatures.cpp.
     { DetectionType::CAMERA, "DAHUA", "Dahua", nullptr,
       "A Dahua camera or recorder. Dahua is the second-biggest CCTV maker and, like Hikvision, is barred from US government use." },
