@@ -1,4 +1,4 @@
-pack// SquachWatch-CYD — Squachy implementation
+// SquachWatch-CYD — Squachy implementation
 #include "squachy.h"
 #include "sound.h"
 #include "theme.h"

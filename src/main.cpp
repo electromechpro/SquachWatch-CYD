@@ -8460,8 +8460,8 @@ void loop() {
         if (tp.valid && alleyScene) {
             if (uiZoneCardWanted())
                 covered = uiZoneCardHit(tp.x, tp.y, tft.width(), tft.height()) != ZoneHit::NONE;
-            else if (December::cardWanted(now))
-                covered = December::cardHit(tp.x, tp.y, tft.width(), tft.height()) != December::CardHit::NONE;
+            //else if (December::cardWanted(now))
+                //covered = December::cardHit(tp.x, tp.y, tft.width(), tft.height()) != December::CardHit::NONE;
         }
         if (!s_swallowTouch && alleyScene && AlleyMode::captures(tp.valid, tp.x, tp.y, now, covered)) {
             if (tp.valid) lastTouch = now;
