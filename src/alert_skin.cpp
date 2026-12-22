@@ -129,6 +129,8 @@ struct SC {
     // Bangers: MD, or LG on the big panels
     float bangW(const char* s) const { return Theme::bangersTextWidth(s, bs) / k; }
     float bang(float x, float y, const char* s, uint16_t c) { Theme::drawBangersText(t, X(x), Y(y), s, c, bs); return x + bangW(s); }
+    float bangSizedW(const char* s, Theme::BangersSize sz) const { return Theme::bangersTextWidth(s, sz) / k; }
+    float bangSized(float x, float y, const char* s, uint16_t c, Theme::BangersSize sz) { Theme::drawBangersText(t, X(x), Y(y), s, c, sz); return x + bangSizedW(s, sz); }
     void bangC(float cx, float y, const char* s, uint16_t c) { bang(cx - bangW(s) / 2, y, s, c); }
     // Bangers inside a box (a button), with the same gap all round: centred by
     // its ink, not its advance box, so the space above, below and either side
@@ -523,9 +525,14 @@ static void sSunset(SC& s, const Card& c, const Clk& ck, bool sunset) {
         const float x0 = X0 + 3 + roundf(i * (WW - 6) / 5), x1 = X0 + 3 + roundf((i + 1) * (WW - 6) / 5);
         s.fillRect(x0, Y0 + 3, x1 - x0, 29, tb[i]); if (i) dither(s, x0 - 2, Y0 + 3, 4, 29, tb[i - 1], tb[i], 2);
     }
-    float x = s.bang(X0 + 8, Y0 + 4, c.verdictWord, P.peach);
-    const char* tl = x + 8 + s.bangW(c.typeLabel) < X0 + WW - 40 ? c.typeLabel : c.typeShort;
-    if (x + 8 + s.bangW(tl) < X0 + WW - 40) { x = s.bang(x + 8, Y0 + 4, tl, P.pale); if (x + 24 < X0 + WW - 40) iconAfter(s, c.type, x, Y0 + 6, 22, tb[(int)((x + 12 - X0) * 5 / WW) > 4 ? 4 : (int)((x + 12 - X0) * 5 / WW)]); }
+        float x = s.bangSized(X0 + 8, Y0 + 7, c.verdictWord, P.peach, Theme::BangersSize::SM);
+    const Theme::BangersSize tsz = Theme::BangersSize::LG;
+    const char* tl = (x + 8 + s.bangSizedW(c.typeLabel, tsz) < X0 + WW - 40) ? c.typeLabel : c.typeShort;
+    if (x + 8 + s.bangSizedW(tl, tsz) < X0 + WW - 40) {
+        x = s.bangSized(x + 8, Y0 + 2, tl, P.pale, tsz);
+        if (x + 24 < X0 + WW - 40) iconAfter(s, c.type, x, Y0 + 6, 22, tb[(int)((x + 12 - X0) * 5 / WW) > 4 ? 4 : (int)((x + 12 - X0) * 5 / WW)]);
+    }
+
     const float bxs[2] = { X0 + WW - 34, X0 + WW - 18 }; const char* gl[2] = { "_", "X" };
     for (int i = 0; i < 2; i++) { s.fillRect(bxs[i], Y0 + 10, 14, 13, P.plum); bevel(s, bxs[i], Y0 + 10, 14, 13, P.lav, P.slate2, P.night, P.indigo); s.textC(bxs[i] + 7, Y0 + 13, gl[i], P.pale); }
     // the menu bar holds the chips and the queue
