@@ -130,7 +130,7 @@ static bool s_senseNoBleBoot = false;   // this boot skipped Bluetooth for it
 #endif
 #if defined(M5TOUGH)
 #include "m5tough_board.h"   // the AXP192: screen power, reset, backlight, battery
-#endif f9a8b9a (M5Stack Tough port, rebased on v1.50.0)
+
 #endif
 // The 3.5" comes resistive (ESP32-3248S035R: touch on the display's own bus)
 // and capacitive (ESP32-3248S035C: a GT911, the 3.2" capacitive's chip on the
@@ -675,7 +675,7 @@ constexpr bool PANEL_NEEDS_INVERSION = true;
 // The maker's own panel setup for the MeowKit's IPS ST7789 turns inversion on.
 #elif defined(M5TOUGH)
 // M5GFX's Panel_M5StackCore2 (which the Tough shares) sets invert = true for the
-// ILI9342C. Confirmed on a Tough: colours right with INVERT untouched. f9a8b9a (M5Stack Tough port, rebased on v1.50.0)
+// ILI9342C. Confirmed on a Tough: colours right with INVERT untouched. 
 constexpr bool PANEL_NEEDS_INVERSION = true;
 #elif defined(TDECK_PLUS)
 // LilyGo's T-Deck setup turns inversion on for its ST7789. UNCONFIRMED by
@@ -3457,7 +3457,7 @@ static bool s_screenDimmed = false;
 // every byte of touch traffic would read as a press.
 // SQUACHSIM_BOOT is the browser emulator's drawn BOOT button (simBootPress
 // below); no board defines it.
-#if (defined(ESP32) && (!defined(SQW_S3) || defined(FREENOVE_S3_35) || defined(WIO_TRACKER_L2_PRO)) && !defined(CROWPANEL7) && !defined(TAB5) && !defined(WAVESHARE_C5) && !defined(ZLX_ESP32_2) && !defined(M5TOUGH)) || defined(SQUACHSIM_BOOT) f9a8b9a (M5Stack Tough port, rebased on v1.50.0)
+#if (defined(ESP32) && (!defined(SQW_S3) || defined(FREENOVE_S3_35) || defined(WIO_TRACKER_L2_PRO)) && !defined(CROWPANEL7) && !defined(TAB5) && !defined(WAVESHARE_C5) && !defined(ZLX_ESP32_2) && !defined(M5TOUGH)) || defined(SQUACHSIM_BOOT) 
 #define SQW_BOOT_BTN 1
 #else
 #define SQW_BOOT_BTN 0
@@ -7056,7 +7056,7 @@ void setup() {
     // and released the panel's reset, nothing on the bus answers.
     M5Tough::powerUp();
     uiClearSetBatterySource(M5Tough::batteryState);
-#endif f9a8b9a (M5Stack Tough port, rebased on v1.50.0)
+
 #endif
 #if defined(STICKS3)
     sticksPowerUp();
@@ -7114,7 +7114,7 @@ void setup() {
 // ... and not on the CrowPanel 7, where GPIO21 is the panel's BLUE-0 data
 // line. Driving it high before the panel driver claims it is a stripe down the
 // picture at best.
-#if !defined(AWOK) && !defined(RLPHANTOM) && !defined(RLPHANTOM_R) && !defined(SQW_S3) && !defined(CROWPANEL7) && !defined(CYD32C) && !defined(CYD35C) && !defined(TAB5) && !defined(WAVESHARE_C5) && !defined(WS_C5_35) && !defined(ZLX_ESP32_2) && !defined(CYD40) && !defined(M5TOUGH)   // the Tough: GPIO21 is I2C SDA f9a8b9a (M5Stack Tough port, rebased on v1.50.0)
+#if !defined(AWOK) && !defined(RLPHANTOM) && !defined(RLPHANTOM_R) && !defined(SQW_S3) && !defined(CROWPANEL7) && !defined(CYD32C) && !defined(CYD35C) && !defined(TAB5) && !defined(WAVESHARE_C5) && !defined(WS_C5_35) && !defined(ZLX_ESP32_2) && !defined(CYD40) && !defined(M5TOUGH)   // the Tough: GPIO21 is I2C SDA 
     pinMode(21, OUTPUT); digitalWrite(21, HIGH);
 #endif
 #if defined(WIO_TRACKER_L2_PRO)
@@ -7296,7 +7296,7 @@ void setup() {
 #elif defined(WIO_TRACKER_L2_PRO)
     // The LP5814 controls the backlight.
 #elif defined(M5TOUGH)
-    // No LEDC: the backlight is a voltage on the power chip's LDO3, set over I2C. f9a8b9a (M5Stack Tough port, rebased on v1.50.0)
+    // No LEDC: the backlight is a voltage on the power chip's LDO3, set over I2C. 
 #elif defined(TDECK_PLUS)
     // No LEDC: GPIO42 is a pulse-counting 16-step driver, and a PWM on it
     // would walk the brightness round and round. tdeckBacklight() steps it.
@@ -7434,7 +7434,7 @@ void setup() {
     // 16-bit — the full 16-bit buffer didn't fit in the available
     // contiguous heap on this board.
     frame.setColorDepth(8);
-#if (defined(SQW_S3) && !SQW_PUSH_QSPI && !defined(FREENOVE_S3_40)) || SQW_FRAME_FORCE_INTERNAL || defined(M5TOUGH) f9a8b9a (M5Stack Tough port, rebased on v1.50.0)
+#if (defined(SQW_S3) && !SQW_PUSH_QSPI && !defined(FREENOVE_S3_40)) || SQW_FRAME_FORCE_INTERNAL || defined(M5TOUGH) 
     // 57.6 KB fits in internal RAM with room to spare (75 KB at 320x240), and a sprite in
     // PSRAM pushes slower and cannot go by DMA. Keep it inside. (Not the
     // Freenove 3.5": its 154 KB frame goes to PSRAM on purpose, and the QSPI
